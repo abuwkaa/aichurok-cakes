@@ -39,9 +39,11 @@ img{display:block;max-width:100%}
 .lang button[aria-pressed=true]{background:var(--plum);color:#fff}
 
 /* студия: сцена и панель */
-.studio{position:relative;display:grid;background:var(--paper)}
-.stage{position:sticky;top:0;z-index:5;height:56svh;min-height:360px;overflow:hidden;background:#EADFF2 url(assets/backdrop.webp) center bottom/cover no-repeat}
+/* на телефоне сцена прилипает к верху экрана: заголовок уезжает (--pin — его высота, ставит скрипт), торт остаётся на виду, настройки листаются под ним */
+.studio{position:relative;background:var(--paper);--stage-h:max(56svh,360px);--pin:120px}
+.stage{position:sticky;top:calc(-1*var(--pin));z-index:8;height:var(--stage-h);overflow:hidden;background:#EADFF2 url(assets/backdrop.webp) center bottom/cover no-repeat}
 .stage::before{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(rgba(252,249,245,.88),rgba(252,249,245,0));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto 0 -1px;z-index:3;height:22px;border-radius:24px 24px 0 0;background:var(--card);box-shadow:0 -16px 34px -20px rgba(43,22,56,.5);pointer-events:none}
 .intro{position:absolute;inset:78px var(--pad) auto;z-index:2;pointer-events:none}
 .intro h1{font:italic 500 clamp(30px,7.4vw,60px)/1 var(--display);color:var(--plum);letter-spacing:-.01em;max-width:10.5em;text-wrap:balance}
 .intro p{display:none;margin-top:12px;color:var(--plum-2);max-width:26em;font-size:16px}
@@ -49,8 +51,8 @@ img{display:block;max-width:100%}
 .hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--plum-2);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s;box-shadow:0 8px 22px -12px rgba(43,22,56,.5)}
 .hint.off{opacity:0}
 .no3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--plum)}
-.panel{position:relative;z-index:6;margin-top:-20px;border-radius:24px 24px 0 0;background:var(--card);min-height:50svh;display:flex;flex-direction:column;box-shadow:0 -18px 40px -26px rgba(43,22,56,.45)}
-.steps{display:flex;padding:8px var(--pad) 0;border-bottom:1px solid var(--line)}
+.panel{position:relative;z-index:6;background:var(--card);min-height:50svh;display:flex;flex-direction:column}
+.steps{position:sticky;top:calc(var(--stage-h) - var(--pin) - 1px);z-index:7;display:flex;padding:0 var(--pad);background:var(--card);border-bottom:1px solid var(--line)}
 .steps button{flex:1;padding:14px 4px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
 .steps button i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;border:1px solid currentColor;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;vertical-align:1px}
 .steps button[aria-current=true]{color:var(--plum);border-bottom-color:var(--gold);font-weight:600}
@@ -173,14 +175,15 @@ footer a{color:#fff}
 .reveal.in{opacity:1;transform:none}
 
 @media (min-width:980px){
-  .studio{grid-template-columns:minmax(0,1fr) 480px}
-  .stage{grid-area:1/1;height:100svh}
+  .studio{display:grid;grid-template-columns:minmax(0,1fr) 480px}
+  .stage{grid-area:1/1;top:0;z-index:5;height:100svh}
   .stage::before{height:38%}
+  .stage::after{display:none}
   .intro{inset:96px 44px auto}
   .intro p{display:block}
-  .panel{grid-area:1/2;margin-top:0;border-radius:0;min-height:100svh;box-shadow:-30px 0 60px -40px rgba(43,22,56,.4)}
+  .panel{grid-area:1/2;min-height:100svh;box-shadow:-30px 0 60px -40px rgba(43,22,56,.4)}
   .pane{padding:28px 34px}
-  .steps{padding:76px 34px 0}
+  .steps{position:static;padding:76px 34px 0}
   .total{padding:14px 34px}
   .hint{bottom:40px}
   .top{padding:18px 44px}
@@ -283,7 +286,11 @@ const FONT = '"Cormorant Garamond", Georgia, serif';
 try { const { createStage } = await import('./stage2d.js?v=6'); stage = createStage($('#cake')); }
 catch (e) { console.warn('сцена недоступна:', e); }
 // торт не заходит под заголовок: сцене сообщается, сколько места сверху занято
-function headroom() { if (stage) stage.setHeadroom($('.intro').getBoundingClientRect().bottom - $('.stage').getBoundingClientRect().top + 6); }
+function headroom() {
+  const el = $('.stage'), h = $('.intro').getBoundingClientRect().bottom - el.getBoundingClientRect().top;
+  if (stage) stage.setHeadroom(h + 6);
+  $('.studio').style.setProperty('--pin', Math.round(Math.max(0, Math.min(h + 4, el.offsetHeight * .48))) + 'px');   // сколько сцены уезжает вверх, когда она прилипает
+}
 new ResizeObserver(headroom).observe($('.intro')); addEventListener('resize', headroom);
 function sceneState() {
   const drip = byId(D.drips, S.drip)[2];
@@ -351,7 +358,10 @@ function renderTotal() {
     ${step > 0 ? `<button class="btn small" data-go="-1">${esc(t('back'))}</button>` : ''}${last ? '' : `<button class="btn solid small" data-go="1">${esc(t('next'))}</button>`}`;
   lastPrice = p;
 }
-function go(n) { step = Math.min(STEPS.length - 1, Math.max(0, n)); renderSteps(); renderPane(); renderTotal(); const top = $('.panel').getBoundingClientRect().top; if (top < 0 || innerWidth < 980) $('.steps').scrollIntoView({ block: 'nearest' }); }
+function go(n) { step = Math.min(STEPS.length - 1, Math.max(0, n)); renderSteps(); renderPane(); renderTotal(); 
+  if (innerWidth < 980) { const st = $('.studio'), at = st.getBoundingClientRect().top + scrollY + (parseFloat(st.style.getPropertyValue('--pin')) || 0); if (scrollY > at) scrollTo({ top: at }); }   // начало шага — сразу под закреплённым тортом
+  else if ($('.panel').getBoundingClientRect().top < 0) $('.steps').scrollIntoView({ block: 'nearest' });
+}
 
 // ---------- заказ ----------
 const designLink = () => location.origin + location.pathname + toHash(S);

@@ -13,7 +13,7 @@ window.SITE_DATA = {
   },
   "since": 2018,
   "instagram": "https://www.instagram.com/aichurok_orozova",
-  "whatsapp": "",
+  "whatsapp": "996773075393",
   "waLink": "https://wa.me/message/LH7U54H3HOLED1",
   "defaultLang": "ky",
   "wedSingle": 1200,
