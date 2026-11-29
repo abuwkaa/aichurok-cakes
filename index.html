@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aichurok Orozova — торттор, Баткен</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#EFE6F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23D9BCEF'/%3E%3Cellipse cx='24' cy='24' rx='13' ry='16' fill='none' stroke='%232B1638' stroke-width='1.6'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%232B1638'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#2B1638; --plum-2:#4A2560; --aub:#1B0D24; --lilac:#D9BCEF; --lilac-soft:#F3EAF9; --paper:#FCF9F5; --card:#FFFFFF;
+  --ink:#2A1B33; --mute:#7C6C88; --gold:#B48E52; --gold-hi:#E9D2A2; --rasp:#B5345F; --line:rgba(43,22,56,.11);
+  --display:'Cormorant Garamond',Georgia,serif; --text:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif; --pad:clamp(18px,5vw,40px);
+  --shadow:0 24px 60px -28px rgba(43,22,56,.35);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--text)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd{margin:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--rasp);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:var(--pad)}
+
+/* шапка поверх сцены */
+.top{position:absolute;inset:0 0 auto;z-index:12;display:flex;align-items:center;gap:12px;padding:12px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--plum);text-decoration:none;margin-right:auto;min-width:0}
+.brand svg{width:42px;height:42px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(43,22,56,.18))}
+.brand b{display:block;font:italic 600 23px/1 var(--display);white-space:nowrap}
+.brand span{display:block;font-size:11.5px;letter-spacing:.05em;color:var(--plum-2);margin-top:3px;white-space:nowrap}
+.lang{display:flex;border-radius:999px;padding:3px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px -10px rgba(43,22,56,.4)}
+.lang button{min-width:46px;min-height:34px;border:0;border-radius:999px;background:transparent;color:var(--plum-2);font-size:13px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--plum);color:#fff}
+
+/* студия: сцена и панель */
+.studio{position:relative;display:grid;background:var(--paper)}
+.stage{position:sticky;top:0;z-index:5;height:56svh;min-height:360px;overflow:hidden;background:#EADFF2 url(assets/backdrop.webp) center bottom/cover no-repeat}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(rgba(252,249,245,.88),rgba(252,249,245,0));pointer-events:none}
+.intro{position:absolute;inset:78px var(--pad) auto;z-index:2;pointer-events:none}
+.intro h1{font:italic 500 clamp(30px,7.4vw,60px)/1 var(--display);color:var(--plum);letter-spacing:-.01em;max-width:10.5em;text-wrap:balance}
+.intro p{display:none;margin-top:12px;color:var(--plum-2);max-width:26em;font-size:16px}
+#cake{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--plum-2);font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .6s;box-shadow:0 8px 22px -12px rgba(43,22,56,.5)}
+.hint.off{opacity:0}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--plum)}
+.panel{position:relative;z-index:6;margin-top:-20px;border-radius:24px 24px 0 0;background:var(--card);min-height:50svh;display:flex;flex-direction:column;box-shadow:0 -18px 40px -26px rgba(43,22,56,.45)}
+.steps{display:flex;padding:8px var(--pad) 0;border-bottom:1px solid var(--line)}
+.steps button{flex:1;padding:14px 4px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
+.steps button i{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;border:1px solid currentColor;font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;vertical-align:1px}
+.steps button[aria-current=true]{color:var(--plum);border-bottom-color:var(--gold);font-weight:600}
+.steps button[aria-current=true] i{background:var(--plum);border-color:var(--plum);color:#fff}
+.pane{padding:22px var(--pad) 22px;flex:1;display:grid;gap:22px;align-content:start;animation:pane .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pane{from{opacity:0;transform:translateY(10px)}}
+.grp{display:grid;gap:10px;min-width:0}
+.grp>h3{font:500 14px/1.2 var(--text);color:var(--mute)}
+.grp>h3 b{color:var(--ink);font-weight:600;margin-left:6px}
+
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kind{position:relative;display:grid;gap:2px;align-content:end;text-align:left;min-height:150px;padding:14px;border-radius:18px;border:0;overflow:hidden;background:var(--lilac-soft) center/cover no-repeat;color:#fff;isolation:isolate;transition:transform .2s,box-shadow .25s}
+.kind::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(27,13,36,.78))}
+.kind b{font:italic 600 27px/1.05 var(--display)}
+.kind span{font-size:13px;opacity:.88}
+.kind em{font-style:normal;font-size:14px;font-weight:600;color:var(--gold-hi);margin-top:4px}
+.kind[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--gold)}
+.kind:active,.opt:active,.chip:active{transform:scale(.98)}
+
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid var(--line);background:#fff;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#FFFBF3;box-shadow:inset 0 0 0 1px var(--gold)}
+.sw{position:relative;width:54px;height:54px;border-radius:12px;flex:0 0 auto;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opt .nm{flex:1;min-width:0;font-weight:500;line-height:1.25}
+.opt .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.opt .pr{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.dots{display:flex;flex-wrap:wrap;gap:10px}
+.dot{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),inset 0 -6px 10px -6px rgba(0,0,0,.25);transition:box-shadow .2s,transform .15s}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold),inset 0 -6px 10px -6px rgba(0,0,0,.25);transform:scale(1.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.chip i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:#DDD0E6;flex:0 0 auto;transition:background .25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch[aria-checked=true]{background:var(--gold)}
+.switch[aria-checked=true]::after{transform:translateX(22px)}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1}
+.stepper b{min-width:3.4em;text-align:center;font:600 26px/1 var(--display)}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid rgba(43,22,56,.2);background:#fff}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.fld{display:grid;gap:6px;min-width:0}
+.fld>span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum{display:grid;border-radius:16px;background:#FFFBF3;border:1px solid rgba(180,142,82,.35);padding:6px 16px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(180,142,82,.2)}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:var(--mute);font-size:14px;white-space:nowrap}
+.sum dd{text-align:right;font-weight:500}
+.note{font-size:14px;color:var(--mute)}
+.err{color:var(--rasp);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--plum);background:transparent;color:var(--plum);font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:var(--plum);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--plum);color:#fff}
+.btn.solid:hover{background:var(--plum-2)}
+.btn.gold{background:linear-gradient(135deg,#C9A45F,#A8813F);border-color:transparent;color:#fff;box-shadow:0 12px 26px -14px rgba(168,129,63,.9)}
+.btn.small{min-height:42px;padding:0 16px;font-size:14px}
+.acts{display:grid;gap:10px}
+.acts .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--lilac-soft)}
+.total{position:sticky;bottom:0;z-index:7;display:flex;align-items:center;gap:10px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.total .p{flex:1;min-width:0;line-height:1.15}
+.total .p b{display:block;font:600 30px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--plum)}
+.total .p span{font-size:13px;color:var(--mute)}
+.total .p b.tick{animation:tick .45s}
+@keyframes tick{40%{transform:translateY(-3px);color:var(--gold)}}
+
+/* факты */
+.facts{background:var(--plum);color:#fff}
+.facts ul{list-style:none;margin:0 auto;padding:26px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;font:italic 500 24px/1.2 var(--display);color:var(--gold-hi);max-width:1160px}
+
+/* прайс с фотографиями */
+.sec{padding-block:clamp(52px,8vw,96px)}
+.sec h2{font:italic 500 clamp(40px,7vw,62px)/1 var(--display);color:var(--plum);letter-spacing:-.01em}
+.sec .lead{margin-top:12px;color:var(--mute);max-width:36em}
+.cards{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+@media (min-width:1040px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:grid;grid-template-rows:auto 1fr;border-radius:20px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-4px)}
+.ph{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--lilac-soft)}
+.ph{background:radial-gradient(120% 90% at 50% 0%,#F7EEFB,#EADDF3)}
+.lay{position:absolute;inset:22% 24%;border-radius:14px;box-shadow:0 18px 30px -16px rgba(43,22,56,.45),inset 0 0 0 5px rgba(255,255,255,.9)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img,.feat:hover .ph img{transform:scale(1.05)}
+.cb{display:grid;gap:4px;padding:14px 14px 16px;align-content:start}
+.cb h3{font:italic 600 23px/1.1 var(--display);color:var(--plum)}
+.cb p{font-size:13px;color:var(--mute)}
+.cb .cf{display:flex;align-items:baseline;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.cb .cf b{font-size:17px;font-variant-numeric:tabular-nums}
+.cb .cf small{font-size:12.5px;color:var(--mute)}
+.cb .btn{width:100%}
+.feats{margin-top:22px;display:grid;gap:22px}
+@media (min-width:860px){.feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feat{border-radius:20px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.feat .ph{aspect-ratio:4/3}
+.fb{padding:16px 16px 10px}
+.fb h3{font:italic 600 27px/1.1 var(--display);color:var(--plum);margin-bottom:6px}
+.fb ul{list-style:none;margin:0;padding:0}
+.fb li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fb .nm{flex:1;min-width:0;line-height:1.25;font-weight:500}
+.fb .nm small{display:block;font-weight:600;font-size:14px;color:var(--rasp);font-variant-numeric:tabular-nums;margin-top:2px}
+.fb .pr{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb .btn{min-height:36px;padding:0 12px;font-size:13px}
+
+.insta{background:linear-gradient(180deg,var(--lilac-soft),#FBF3EC)}
+.insta .wrap{display:grid;gap:18px;justify-items:start}
+footer{background:var(--aub);color:var(--lilac);padding:34px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:40;max-width:min(92vw,480px);padding:12px 18px;border-radius:14px;background:var(--plum);color:#fff;font-weight:500;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.on{opacity:1}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (min-width:980px){
+  .studio{grid-template-columns:minmax(0,1fr) 480px}
+  .stage{grid-area:1/1;height:100svh}
+  .stage::before{height:38%}
+  .intro{inset:96px 44px auto}
+  .intro p{display:block}
+  .panel{grid-area:1/2;margin-top:0;border-radius:0;min-height:100svh;box-shadow:-30px 0 60px -40px rgba(43,22,56,.4)}
+  .pane{padding:28px 34px}
+  .steps{padding:76px 34px 0}
+  .total{padding:14px 34px}
+  .hint{bottom:40px}
+  .top{padding:18px 44px}
+  .top .lang{margin-right:0}
+}
+@media (max-width:400px){.two{grid-template-columns:1fr}.steps button{font-size:13px}.steps button i{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="studio" id="studio">
+    <header class="top">
+      <a class="brand" href="#studio">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#D9BCEF"/><ellipse cx="24" cy="24" rx="13" ry="16" fill="none" stroke="#2B1638" stroke-width="1.5"/><text x="24" y="32.5" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="25" font-weight="600" fill="#2B1638">A</text></svg>
+        <div><b data-brand>Aichurok Orozova</b><span id="sub"></span></div>
+      </a>
+      <div class="lang" role="group" aria-label="Тил / Язык"><button data-lang="ky" aria-pressed="true">КЫР</button><button data-lang="ru">РУС</button></div>
+    </header>
+    <div class="stage">
+      <div class="intro"><h1 data-t="h1">Тортуңузду өзүңүз чогултуңуз</h1><p data-t="lead"></p></div>
+      <canvas id="cake" role="img" aria-label="Торт"></canvas>
+    </div>
+    <div class="panel">
+      <nav class="steps" id="steps"></nav>
+      <div class="pane" id="pane"></div>
+      <div class="total" id="total"></div>
+    </div>
+  </section>
+
+  <section class="facts"><ul><li data-t="fact1"></li><li data-t="fact2"></li><li data-t="fact3"></li></ul></section>
+
+  <section class="sec" id="price">
+    <div class="wrap">
+      <h2 class="reveal" data-t="price_h"></h2>
+      <p class="lead reveal" data-t="price_p"></p>
+      <div class="cards" id="cards"></div>
+      <div class="feats" id="feats"></div>
+      <p class="note" style="margin-top:26px" data-t="decor_note"></p>
+    </div>
+  </section>
+
+  <section class="sec insta">
+    <div class="wrap">
+      <h2 class="reveal" data-t="insta_h"></h2>
+      <p class="lead" style="margin-top:0" data-t="insta_p"></p>
+      <a class="btn solid" id="insta-btn" target="_blank" rel="noopener" data-t="insta_btn"></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year"></span> <span data-brand>Aichurok Orozova</span>, <span id="city"></span></span>
+  <span><a id="f-wa" target="_blank" rel="noopener" data-t="wa_btn"></a> &nbsp; <a id="f-ig" target="_blank" rel="noopener">Instagram</a></span>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script type="module">
+const D = window.SITE_DATA, CFG = D.settings;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let lang = store.get('ao-lang', null); if (!D.texts[lang]) lang = D.texts[CFG.defaultLang] ? CFG.defaultLang : 'ky';
+const t = (k, vars) => { let s = D.texts[lang][k]; if (s == null) s = D.texts.ru[k] || ''; if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace('{' + a + '}', b); return s; };
+const pick = o => (o && (o[lang] || o.ru || o.ky)) || '';
+const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const kgText = n => String(n).replace('.', ',') + ' ' + t('kg');
+let toastT = 0; const toast = (m, ms = 3200) => { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms); };
+
+// ---------- состояние торта ----------
+const KINDS = ['cake', 'bento', 'cup', 'wed'], STEPS = ['kind', 'fill', 'look', 'order'];
+const DEF = { kind: 'cake', fill: 'pistachio-raspberry', coat: 'lilac', drip: 'white', border: true, decor: ['berries', 'macarons'], text: '', tiers: 2, kg: 5, qty: CFG.cupMin || 6, cut: true };
+const fillsOf = kind => kind === 'wed' ? D.wedFills : D.products[kind].map(p => p.fill);
+const byId = (list, id) => list.find(x => x[0] === id);
+function normalize(S) {
+  if (!KINDS.includes(S.kind)) S.kind = DEF.kind;
+  if (!fillsOf(S.kind).includes(S.fill)) S.fill = fillsOf(S.kind)[0];
+  if (!byId(D.coats, S.coat)) S.coat = DEF.coat;
+  if (!byId(D.drips, S.drip)) S.drip = 'none';
+  S.decor = (S.decor || []).filter(d => byId(D.decor, d));
+  S.tiers = Math.min(3, Math.max(1, +S.tiers || 1)); S.kg = Math.min(CFG.wedMaxKg, Math.max(CFG.wedMinKg, +S.kg || 5)); S.qty = Math.min(60, Math.max(1, +S.qty || 6));
+  S.text = String(S.text || '').slice(0, 28); S.border = !!S.border; S.cut = !!S.cut;
+  return S;
+}
+function fromHash() {   // ссылка на готовый дизайн: кондитер открывает её и видит тот же торт
+  const q = new URLSearchParams(location.hash.slice(1)); if (!q.get('k')) return null;
+  return { kind: q.get('k'), fill: q.get('f'), coat: q.get('c'), drip: q.get('d'), border: q.get('b') === '1', decor: (q.get('x') || '').split('.').filter(Boolean), text: q.get('t') || '', tiers: q.get('n'), kg: q.get('w'), qty: q.get('q'), cut: q.get('s') === '1' };
+}
+const toHash = S => '#' + new URLSearchParams({ k: S.kind, f: S.fill, c: S.coat, d: S.drip, b: S.border ? 1 : 0, x: S.decor.join('.'), t: S.text, n: S.tiers, w: S.kg, q: S.qty, s: S.cut ? 1 : 0 });
+let S = normalize(fromHash() || { ...DEF, decor: [...DEF.decor] }), step = 0;
+const prod = () => D.products[S.kind] && D.products[S.kind].find(p => p.fill === S.fill);
+const price = () => S.kind === 'wed' ? S.kg * (S.tiers > 1 ? CFG.wedTiered : CFG.wedSingle) : S.kind === 'cup' ? prod().price * S.qty : prod().price;
+const sizeText = () => S.kind === 'wed' ? `${kgText(S.kg)}, ${t('tier' + S.tiers)}` : S.kind === 'cup' ? `${S.qty} ${t('pc')}` : prod().kg ? kgText(prod().kg) : '';
+const swatch = id => { const L = D.fills[id].layers, sum = L.reduce((a, l) => a + l[2], 0); let p = 0; return 'linear-gradient(to top,' + L.map(l => { const a = p; p += l[2] / sum * 100; return `${l[1]} ${a.toFixed(1)}% ${p.toFixed(1)}%`; }).join(',') + ')'; };
+
+// ---------- сцена ----------
+let stage = null; const BG = new Image(); BG.src = 'assets/backdrop.webp';
+const FONT = '"Cormorant Garamond", Georgia, serif';
+try { const { createStage } = await import('./stage2d.js?v=6'); stage = createStage($('#cake')); }
+catch (e) { console.warn('сцена недоступна:', e); }
+// торт не заходит под заголовок: сцене сообщается, сколько места сверху занято
+function headroom() { if (stage) stage.setHeadroom($('.intro').getBoundingClientRect().bottom - $('.stage').getBoundingClientRect().top + 6); }
+new ResizeObserver(headroom).observe($('.intro')); addEventListener('resize', headroom);
+function sceneState() {
+  const drip = byId(D.drips, S.drip)[2];
+  return { kind: S.kind, fill: S.fill, flavor: S.fill === 'choco' ? 'choco' : 'vanilla', coat: byId(D.coats, S.coat)[2], drip, border: S.border, decor: S.decor, text: S.text, tiers: S.tiers, cut: S.cut && S.kind === 'cake', font: FONT };
+}
+let lastPrice = 0;
+function apply() {
+  if (stage) stage.update(sceneState());
+  history.replaceState(null, '', toHash(S));
+  renderTotal();
+}
+if (document.fonts && document.fonts.load) document.fonts.load('italic 600 60px "Cormorant Garamond"', 'Аөү').then(() => { headroom(); if (stage) stage.redraw(); }).catch(() => {});
+
+// ---------- панель ----------
+function renderSteps() { $('#steps').innerHTML = STEPS.map((s, i) => `<button data-step="${i}" aria-current="${i === step}"><i>${i + 1}</i>${esc(t('step_' + s))}</button>`).join(''); }
+function fillOpt(id) {
+  const p = S.kind === 'wed' ? null : D.products[S.kind].find(x => x.fill === id);
+  const meta = p && p.kg ? kgText(p.kg) : '', pr = p ? (S.kind === 'cup' ? t('per_pc', { n: money(p.price) }) : money(p.price) + ' ' + t('som')) : '';
+  return `<button class="opt" data-set="fill" data-v="${esc(id)}" aria-pressed="${S.fill === id}"><span class="sw" style="background:${swatch(id)}">${S.kind === 'cake' || S.kind === 'wed' ? `<img src="assets/cakes/${esc(id)}.webp" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="nm">${esc(pick(D.fills[id].name))}${meta ? `<small>${esc(meta)}</small>` : ''}</span><span class="pr">${esc(pr)}</span></button>`;
+}
+const stepper = (key, text) => `<div class="stepper"><button data-add="${key}:-1" aria-label="−">−</button><b>${esc(text)}</b><button data-add="${key}:1" aria-label="+">+</button></div>`;
+const sw = (key, label) => `<div class="row"><span>${esc(label)}</span><button class="switch" role="switch" data-flip="${key}" aria-checked="${!!S[key]}" aria-label="${esc(label)}"></button></div>`;
+function paneHTML() {
+  if (step === 0) {
+    const from = k => k === 'wed' ? t('per_kg', { n: money(CFG.wedSingle) }) : k === 'cup' ? t('per_pc', { n: money(Math.min(...D.products.cup.map(p => p.price))) }) : t('from', { n: money(Math.min(...D.products[k].map(p => p.price))) });
+    return `<div class="kinds">${KINDS.map(k => `<button class="kind" data-set="kind" data-v="${k}" aria-pressed="${S.kind === k}" style="background-image:url(assets/cakes/${k === 'cake' ? 'pistachio-raspberry' : k}.webp)"><b>${esc(t('k_' + k))}</b><span>${esc(t('k_' + k + '_d'))}</span><em>${esc(from(k))}</em></button>`).join('')}</div>`;
+  }
+  if (step === 1) {
+    let extra = '';
+    if (S.kind === 'wed') extra = `<div class="grp"><h3>${esc(t('tiers'))}</h3><div class="chips">${[1, 2, 3].map(n => `<button class="chip" data-set="tiers" data-v="${n}" aria-pressed="${S.tiers === n}">${esc(t('tier' + n))}</button>`).join('')}</div></div>
+      <div class="row"><span>${esc(t('weight'))}</span>${stepper('kg', kgText(S.kg))}</div>`;
+    if (S.kind === 'cup') extra = `<div class="row"><span>${esc(t('qty'))}</span>${stepper('qty', S.qty + ' ' + t('pc'))}</div>`;
+    return `${extra}<div class="grp"><h3>${esc(t('step_fill'))}</h3><div class="opts">${fillsOf(S.kind).map(fillOpt).join('')}</div></div>${S.kind === 'cake' ? sw('cut', t('cut')) : ''}`;
+  }
+  if (step === 2) return `
+    <div class="grp"><h3>${esc(t('coat'))}<b id="coat-name">${esc(pick(byId(D.coats, S.coat)[1]))}</b></h3><div class="dots">${D.coats.map(([id, n, hex]) => `<button class="dot" data-set="coat" data-v="${id}" aria-pressed="${S.coat === id}" aria-label="${esc(pick(n))}" style="background:${hex}"></button>`).join('')}</div></div>
+    ${S.kind === 'cup' ? '' : `<div class="grp"><h3>${esc(t('drip'))}</h3><div class="chips">${D.drips.map(([id, n, hex]) => `<button class="chip" data-set="drip" data-v="${id}" aria-pressed="${S.drip === id}">${hex ? `<i style="background:${hex}"></i>` : ''}${esc(pick(n))}</button>`).join('')}</div></div>
+    ${sw('border', t('border'))}`}
+    <div class="grp"><h3>${esc(t('decor'))}</h3><div class="chips">${D.decor.map(([id, n]) => `<button class="chip" data-toggle="${id}" aria-pressed="${S.decor.includes(id)}">${esc(pick(n))}</button>`).join('')}</div></div>
+    ${S.kind === 'cup' ? '' : `<label class="fld"><span>${esc(t('text'))}</span><input type="text" id="cake-text" maxlength="28" placeholder="${esc(t('text_ph'))}" value="${esc(S.text)}"></label>`}
+    <p class="note">${esc(t('decor_note'))}</p>`;
+  const g = store.get('ao-guest', {}), tomorrow = new Date(Date.now() + 864e5), iso = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+  return `<dl class="sum">${summary().map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <div class="two"><label class="fld"><span>${esc(t('o_date'))}</span><input type="date" id="o-date" min="${iso}"></label><label class="fld"><span>${esc(t('o_name'))}</span><input type="text" id="o-name" autocomplete="name" value="${esc(g.name || '')}"></label></div>
+    <label class="fld"><span>${esc(t('o_phone'))}</span><input type="tel" id="o-phone" autocomplete="tel" inputmode="tel" value="${esc(g.phone || '')}"></label>
+    <label class="fld"><span>${esc(t('o_note'))}</span><textarea id="o-note" placeholder="${esc(t('o_note_ph'))}"></textarea></label>
+    <p class="err" id="o-err" role="alert" hidden></p>
+    <div class="acts"><button class="btn gold" id="o-send">${esc(t('o_send'))}</button><div id="o-go"></div>
+      <div class="pair"><button class="btn small" id="o-pic">${esc(t('o_pic'))}</button><button class="btn small" id="o-link">${esc(t('o_link'))}</button></div></div>
+    <p class="note">${esc(t('decor_note'))}</p>`;
+}
+function summary() {
+  const decor = S.decor.map(d => pick(byId(D.decor, d)[1])); if (S.border && S.kind !== 'cup') decor.push(t('yes_border'));
+  const rows = [[t('sum_kind'), [t('k_' + S.kind), sizeText()].filter(Boolean).join(', ')], [t('sum_fill'), pick(D.fills[S.fill].name)], [t('sum_coat'), pick(byId(D.coats, S.coat)[1])]];
+  if (S.kind !== 'cup') rows.push([t('sum_drip'), S.drip === 'none' ? t('none') : pick(byId(D.drips, S.drip)[1])]);
+  rows.push([t('sum_decor'), decor.join(', ') || t('none')]);
+  if (S.text && S.kind !== 'cup') rows.push([t('sum_text'), '«' + S.text + '»']);
+  rows.push([t('sum_price'), `${money(price())} ${t('som')} ${t('plus_decor')}`]);
+  return rows;
+}
+function renderPane() { const p = $('#pane'); p.innerHTML = paneHTML(); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; }
+function renderTotal() {
+  const p = price(), last = step === STEPS.length - 1;
+  $('#total').innerHTML = `<div class="p"><b class="${p !== lastPrice && lastPrice ? 'tick' : ''}">${money(p)} ${esc(t('som'))}</b><span>${esc([pick(D.fills[S.fill].name), sizeText()].filter(Boolean).join(', '))} ${esc(t('plus_decor'))}</span></div>
+    ${step > 0 ? `<button class="btn small" data-go="-1">${esc(t('back'))}</button>` : ''}${last ? '' : `<button class="btn solid small" data-go="1">${esc(t('next'))}</button>`}`;
+  lastPrice = p;
+}
+function go(n) { step = Math.min(STEPS.length - 1, Math.max(0, n)); renderSteps(); renderPane(); renderTotal(); const top = $('.panel').getBoundingClientRect().top; if (top < 0 || innerWidth < 980) $('.steps').scrollIntoView({ block: 'nearest' }); }
+
+// ---------- заказ ----------
+const designLink = () => location.origin + location.pathname + toHash(S);
+function orderText() {
+  const d = $('#o-date').value, [y, m, dd] = d ? d.split('-') : [], name = $('#o-name').value.trim(), phone = $('#o-phone').value.trim(), note = $('#o-note').value.trim();
+  const who = [d ? `${t('m_date')}: ${dd}.${m}.${y}` : '', `${t('m_name')}: ${name}`, phone ? `${t('m_phone')}: ${phone}` : '', note ? `${t('m_note')}: ${note}` : ''].filter(Boolean);
+  return [t('msg_hello'), '', ...summary().map(([a, b]) => `${a}: ${b}`), '', ...who, '', `${t('msg_link')}: ${designLink()}`].join('\n');
+}
+const copy = text => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); });
+function sendOrder() {
+  const err = $('#o-err'), bad = !$('#o-name').value.trim() || !$('#o-date').value;
+  err.textContent = bad ? t('o_need') : ''; err.hidden = !bad; if (bad) { err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  store.set('ao-guest', { name: $('#o-name').value.trim(), phone: $('#o-phone').value.trim() });
+  const msg = orderText(), num = String(CFG.whatsapp || '').replace(/\D/g, '');
+  if (num) { window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); return; }
+  // прямого номера нет — только короткая ссылка на чат, а в неё текст подставить нельзя: копируем заказ и ведём в чат
+  copy(msg); $('#o-go').innerHTML = `<div class="go"><span>${esc(t('copied_wa'))}</span><a class="btn solid" href="${esc(CFG.waLink || CFG.instagram)}" target="_blank" rel="noopener">${esc(t('wa_btn'))}</a></div>`;
+  $('#o-go').scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+async function savePicture() {
+  if (!stage) return;
+  const blob = await new Promise(r => stage.snapshot(BG).toBlob(r, 'image/jpeg', .92)), file = new File([blob], 'tort.jpg', { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tort.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------- прайс ----------
+function renderPrice() {
+  const photo = (src, fill) => `<span class="ph">${fill ? `<i class="lay" style="background:${swatch(fill)}"></i>` : ''}<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+  $('#cards').innerHTML = D.products.cake.map(p => `<article class="card reveal">${photo(`assets/cakes/${p.fill}.webp`, p.fill)}<div class="cb">
+      <h3>${esc(pick(D.fills[p.fill].name))}</h3><p>${esc(kgText(p.kg))}</p>
+      <div class="cf"><b>${money(p.price)} ${esc(t('som'))}</b><small>${esc(t('plus_decor'))}</small></div>
+      <button class="btn small" data-build="cake:${esc(p.fill)}">${esc(t('build'))}</button></div></article>`).join('');
+  const row = (name, price, build) => `<li><span class="nm">${esc(name)}<small>${esc(price)}</small></span><button class="btn" data-build="${esc(build)}">${esc(t('build'))}</button></li>`;
+  const feat = (kind, rows) => `<div class="feat reveal">${photo(`assets/cakes/${kind}.webp`)}<div class="fb"><h3>${esc(t('g_' + kind))}</h3><ul>${rows}</ul></div></div>`;
+  $('#feats').innerHTML = feat('bento', D.products.bento.map(p => row(pick(D.fills[p.fill].name), money(p.price) + ' ' + t('som'), 'bento:' + p.fill)).join(''))
+    + feat('cup', D.products.cup.map(p => row(pick(D.fills[p.fill].name), t('per_pc', { n: money(p.price) }), 'cup:' + p.fill)).join(''))
+    + feat('wed', row(t('wed_single'), t('per_kg', { n: money(CFG.wedSingle) }), 'wed:1') + row(t('wed_tiered'), t('per_kg', { n: money(CFG.wedTiered) }), 'wed:2'));
+  observeReveals();
+}
+const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold: .12 });
+function observeReveals() { $$('.reveal:not(.in)').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; revealIO.observe(el); }); }
+
+// ---------- язык ----------
+function applyLang() {
+  document.documentElement.lang = lang; document.title = t('title'); $('meta[name=description]').setAttribute('content', t('meta'));
+  $$('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $$('[data-brand]').forEach(e => { e.textContent = CFG.brand; });
+  $('#sub').textContent = pick(CFG.sub) + ', ' + pick(CFG.city); $('#city').textContent = pick(CFG.city); $('#year').textContent = new Date().getFullYear();
+  $('#insta-btn').href = $('#f-ig').href = CFG.instagram; const num = String(CFG.whatsapp || '').replace(/\D/g, ''); $('#f-wa').href = num ? 'https://wa.me/' + num : CFG.waLink;
+  renderSteps(); renderPane(); renderTotal(); renderPrice();
+}
+
+// ---------- события ----------
+let textT = 0;
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, a'); if (!el) return;
+  const d = el.dataset;
+  if (d.lang) { lang = d.lang; store.set('ao-lang', lang); applyLang(); return; }
+  if (d.step) { go(+d.step); return; }
+  if (d.go) { go(step + +d.go); return; }
+  if (d.set) { const v = d.set === 'tiers' ? +d.v : d.v; if (S[d.set] === v) return; S[d.set] = v; normalize(S); renderPane(); apply(); return; }
+  if (d.toggle) { S.decor = S.decor.includes(d.toggle) ? S.decor.filter(x => x !== d.toggle) : [...S.decor, d.toggle]; el.setAttribute('aria-pressed', S.decor.includes(d.toggle)); apply(); return; }
+  if (d.flip) { S[d.flip] = !S[d.flip]; el.setAttribute('aria-checked', S[d.flip]); apply(); return; }
+  if (d.add) { const [k, n] = d.add.split(':'); S[k] = +S[k] + +n; normalize(S); renderPane(); apply(); return; }
+  if (d.build) { const [k, v] = d.build.split(':'); S.kind = k; if (k === 'wed') S.tiers = +v; else S.fill = v; normalize(S); apply(); step = 2; renderSteps(); renderPane(); renderTotal(); $('#studio').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (el.id === 'o-send') { sendOrder(); return; }
+  if (el.id === 'o-pic') { savePicture(); return; }
+  if (el.id === 'o-link') { copy(designLink()); toast(t('copied')); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'cake-text') return;
+  S.text = e.target.value.slice(0, 28); clearTimeout(textT); textT = setTimeout(apply, 180);
+});
+
+applyLang(); headroom(); apply();
+</script>
+</body>
+</html>

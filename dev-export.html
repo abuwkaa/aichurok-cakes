@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Выгрузка форм торта для Blender (служебная страница, на сайт не выкладывается)</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<pre id="log">Выгружаю…</pre>
+<script type="module">
+// Собирает торт каждого вида со всем декором сразу и отправляет GLB локальному приёмнику (bl/recv.py).
+// Blender потом сам включает и выключает глазурь, бортик и декор и делает разрез.
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { buildExport } from './cake3d.js';
+const ALL = ['berries', 'flowers', 'macarons', 'choco', 'gold', 'candles'];
+const base = { coat: '#FFFFFF', drip: '#FFFFFF', border: true, decor: ALL, text: '', cut: false, qty: 6, layers: [['s', '#F0D49A', 1]], font: 'serif' };
+const V = { cake: { kind: 'cake', tiers: 1 }, bento: { kind: 'bento', tiers: 1 }, wed2: { kind: 'wed', tiers: 2 }, wed3: { kind: 'wed', tiers: 3 }, cup: { kind: 'cup', tiers: 1 } };
+const ex = new GLTFExporter(), log = [], to = 'http://localhost:8781/save/';
+try {
+  for (const [name, v] of Object.entries(V)) {
+    const { group, meta } = buildExport({ ...base, ...v });
+    const glb = await ex.parseAsync(group, { binary: true });
+    await fetch(to + name + '.glb', { method: 'POST', body: glb });
+    await fetch(to + name + '.json', { method: 'POST', body: JSON.stringify(meta) });
+    log.push(name + ': ' + Math.round(glb.byteLength / 1024) + ' КБ');
+  }
+} catch (e) { log.push('ОШИБКА: ' + e.message); }
+document.getElementById('log').textContent = log.join('\n'); window.DONE = log;
+</script>
